@@ -4,10 +4,11 @@ plugins {
     id("org.springframework.boot") version "4.0.0"
     id("io.spring.dependency-management") version "1.1.7"
     kotlin("plugin.jpa") version "2.2.21"
+    alias(libs.plugins.jooq.monosoul)
+    alias(libs.plugins.kapt)
 }
 
 group = "io.oikkani"
-version = "0.0.1-SNAPSHOT"
 description = "monthly-pay-summary"
 
 java {
@@ -16,33 +17,65 @@ java {
     }
 }
 
-configurations {
-    compileOnly {
-        extendsFrom(configurations.annotationProcessor.get())
-    }
-}
-
 repositories {
     mavenCentral()
 }
 
 dependencies {
-    implementation("org.springframework.boot:spring-boot-starter-data-jpa")
-    implementation("org.springframework.boot:spring-boot-starter-flyway")
-    implementation("org.springframework.boot:spring-boot-starter-jooq")
-    implementation("org.flywaydb:flyway-database-postgresql")
+    // spring boot
+    implementation(libs.spring.web) {
+        exclude(group = "org.springframework.boot", module = "spring-boot-starter-tomcat")
+    }
+    implementation(libs.spring.undertow)
+    // common
     implementation("org.jetbrains.kotlin:kotlin-reflect")
+    // monitoring and logging
+    implementation(libs.kotlin.logging)
+    // persistence and db
+    implementation(libs.bundles.persistence)
+    runtimeOnly(libs.postgresql)
+    jooqCodegen(libs.postgresql)
+    // development only
     developmentOnly("org.springframework.boot:spring-boot-devtools")
     developmentOnly("org.springframework.boot:spring-boot-docker-compose")
-    runtimeOnly("com.h2database:h2")
-    runtimeOnly("org.postgresql:postgresql")
-    annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")
-    testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
-    testImplementation("org.springframework.boot:spring-boot-starter-flyway-test")
-    testImplementation("org.springframework.boot:spring-boot-starter-jooq-test")
+    developmentOnly(libs.h2)
+    kapt("org.springframework.boot:spring-boot-configuration-processor")
+    // other
+    implementation(libs.apache.poi)
+    //test
+    testImplementation(libs.bundles.spring.test)
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
+// jooq and flyway config
+val jooqGeneratedOutput = project.layout.buildDirectory.dir("generated-jooq") // 경로 변수화
+sourceSets {
+    main {
+        kotlin.srcDirs(jooqGeneratedOutput)
+    }
+}
+tasks {
+    clean {
+        doLast {
+            jooqGeneratedOutput.get().asFile.deleteRecursively()
+        }
+    }
+    generateJooqClasses {
+        schemas.set(listOf("public"))
+        basePackageName.set("org.jooq.generated")
+        migrationLocations.setFromFilesystem("src/main/resources/db/migration")
+        outputDirectory.set(project.layout.buildDirectory.dir("generated-jooq"))
+        flywayProperties.put("flyway.placeholderReplacement", "false")
+        includeFlywayTable.set(true)
+        outputSchemaToDefault.add("public")
+        schemaToPackageMapping.put("public", "model")
+
+        usingJavaConfig {
+            /* "this" here is the org.jooq.meta.jaxb.Generator configure it as you please */
+        }
+    }
+}
+
 
 kotlin {
     compilerOptions {

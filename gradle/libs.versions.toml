@@ -1,0 +1,54 @@
+[versions]
+# plugins
+kotlin = "2.2.21"
+spring-boot = "4.0.0"
+jooq-monosoul = "7.0.27"
+
+# library
+## monitoring and logging
+kotlin-logging = "7.0.13"
+## Persistence and DB
+tsid = "5.2.6"
+jooq = "3.19.28" # See spring-boot-stater-jooq and sync spring version
+flyway = "11.16.0"
+hibernsate-util = "3.12.0" # see GitHub Docs, sync hibernsate-core. ex 7.1.8 = hibernate-71
+postgresql = "42.7.8"
+h2 = "2.3.232"
+
+## other
+apache-poi = "5.4.1" # Excel Edit
+
+[libraries]
+# spring
+spring-web = { module = "org.springframework.boot:spring-boot-starter-web", version.ref = "spring-boot" }
+spring-undertow = { module = "org.springframework.boot:spring-boot-starter-undertow", version = "4.0.0-M1" }
+# monitoring and logging
+kotlin-logging = { module = "io.github.oshai:kotlin-logging", version.ref = "kotlin-logging" }
+# Persistence and DB
+tsid-creator = { module = "com.github.f4b6a3:tsid-creator", version.ref = "tsid" }
+spring-jpa = { module = "org.springframework.boot:spring-boot-starter-data-jpa", version.ref = "spring-boot" }
+spring-jooq = { module = "org.springframework.boot:spring-boot-starter-jooq", version.ref = "spring-boot" }
+jooq-codgen = { module = "org.jooq:jooq-codegen", version.ref = "jooq" }
+jooq-entensions-hibernate = { module = "org.jooq:jooq-meta-extensions-hibernate", version.ref = "jooq" }
+hibernate-utils = { module = "io.hypersistence:hypersistence-utils-hibernate-71", version.ref = "hibernsate-util" }
+flyway = { module = "org.flywaydb:flyway-core", version.ref = "flyway" }
+flyway-postgresql = { module = "org.flywaydb:flyway-database-postgresql", version.ref = "flyway" }
+postgresql = { module = "org.postgresql:postgresql", version.ref = "postgresql" }
+h2 = { module = "com.h2database:h2", version.ref = "h2" }
+
+# test
+spring-jpa-test = { module = "org.springframework.boot:spring-boot-starter-data-jpa-test", version.ref = "spring-boot" }
+spring-flyway-test = { module = "org.springframework.boot:spring-boot-starter-data-flyway-test", version.ref = "spring-boot" }
+spring-jooq-test = { module = "org.springframework.boot:spring-boot-starter-data-jooq-test", version.ref = "spring-boot" }
+
+# other
+apache-poi = { module = "org.apache.poi:poi", version.ref = "apache-poi" }
+
+[bundles]
+persistence = ["spring-jpa", "spring-jooq", "hibernate-utils", "tsid-creator", "jooq-codgen",
+    "jooq-entensions-hibernate", "flyway", "flyway-postgresql" ]
+spring-test = [ "spring-jpa-test", "spring-flyway-test", "spring-jooq-test"]
+
+[plugins]
+kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin" }
+jooq-monosoul = { id = "dev.monosoul.jooq-docker", version.ref = "jooq-monosoul" }
