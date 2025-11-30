@@ -5,30 +5,50 @@ spring-boot = "4.0.0"
 jooq-monosoul = "7.0.27"
 
 # library
+## server
+undertow = "2.3.20.Final"
 ## monitoring and logging
 kotlin-logging = "7.0.13"
 ## Persistence and DB
 tsid = "5.2.6"
-jooq = "3.19.28" # See spring-boot-stater-jooq and sync spring version
+jooq = "3.20.8" # See monosoul.jooq plugin and sync version
 flyway = "11.16.0"
 hibernsate-util = "3.12.0" # see GitHub Docs, sync hibernsate-core. ex 7.1.8 = hibernate-71
 postgresql = "42.7.8"
 h2 = "2.3.232"
-
+## test
+kotest = "6.0.5"
+kotest-spring = "1.3.0"
+testcontainer = "1.20.6"
+## google api for access mail and access sheet
+google-client-api = "2.7.2"
+google-client-oauth = "1.38.2"
+google-gmail = "v1-rev110-1.25.0"
+google-oauth2 = "1.39.1"
 ## other
 apache-poi = "5.4.1" # Excel Edit
 
 [libraries]
+# kotlin
+kotlin-relect = { module = "org.jetbrains.kotlin:kotlin-reflect", version.ref = "kotlin"}
 # spring
 spring-web = { module = "org.springframework.boot:spring-boot-starter-web", version.ref = "spring-boot" }
-spring-undertow = { module = "org.springframework.boot:spring-boot-starter-undertow", version = "4.0.0-M1" }
+# server
+undertow-core = { module = "io.undertow:undertow-core", version.ref = "undertow"}
+undertow-servlet =  { module = "io.undertow:undertow-servlet", version.ref = "undertow"}
+undertow-websocket =  { module = "io.undertow:undertow-websockets-jsr", version.ref = "undertow"}
+# develop
+spring-devtools = { module = "org.springframework.boot:spring-boot-devtools", version.ref = "spring-boot"}
+spring-docker-compose = { module = "org.springframework.boot:spring-boot-docker-compose", version.ref = "spring-boot"}
 # monitoring and logging
 kotlin-logging = { module = "io.github.oshai:kotlin-logging", version.ref = "kotlin-logging" }
 # Persistence and DB
 tsid-creator = { module = "com.github.f4b6a3:tsid-creator", version.ref = "tsid" }
 spring-jpa = { module = "org.springframework.boot:spring-boot-starter-data-jpa", version.ref = "spring-boot" }
 spring-jooq = { module = "org.springframework.boot:spring-boot-starter-jooq", version.ref = "spring-boot" }
+jooq = { module = "org.jooq:jooq", version.ref = "jooq" }
 jooq-codgen = { module = "org.jooq:jooq-codegen", version.ref = "jooq" }
+
 jooq-entensions-hibernate = { module = "org.jooq:jooq-meta-extensions-hibernate", version.ref = "jooq" }
 hibernate-utils = { module = "io.hypersistence:hypersistence-utils-hibernate-71", version.ref = "hibernsate-util" }
 flyway = { module = "org.flywaydb:flyway-core", version.ref = "flyway" }
@@ -37,18 +57,33 @@ postgresql = { module = "org.postgresql:postgresql", version.ref = "postgresql" 
 h2 = { module = "com.h2database:h2", version.ref = "h2" }
 
 # test
-spring-jpa-test = { module = "org.springframework.boot:spring-boot-starter-data-jpa-test", version.ref = "spring-boot" }
-spring-flyway-test = { module = "org.springframework.boot:spring-boot-starter-data-flyway-test", version.ref = "spring-boot" }
-spring-jooq-test = { module = "org.springframework.boot:spring-boot-starter-data-jooq-test", version.ref = "spring-boot" }
-
+spring-test = { module = "org.springframework.boot:spring-boot-starter-test", version.ref = "spring-boot" }
+spring-test-jpa = { module = "org.springframework.boot:spring-boot-starter-data-jpa-test", version.ref = "spring-boot" }
+spring-test-jooq = { module = "org.springframework.boot:spring-boot-starter-jooq-test", version.ref = "spring-boot" }
+spring-test-flyway = { module = "org.springframework.boot:spring-boot-starter-flyway-test", version.ref = "spring-boot" }
+kotest-runner = { module = "io.kotest:kotest-runner-junit5-jvm", version.ref = "kotest" }
+kotest-extensions-spring = { module = "io.kotest.extensions:kotest-extensions-spring", version.ref = "kotest-spring" }
+## test container
+testcontainer-junit = { module = "org.testcontainers:junit-jupiter", version.ref = "testcontainer" }
+testcontainer-spring = { module = "org.springframework.boot:spring-boot-testcontainers", version.ref = "spring-boot" }
+testcontainer-postgresql = { module = "org.testcontainers:postgresql", version.ref = "testcontainer" }
+# google api for access mail and access sheet
+google-client-api = { module = "com.google.api-client:google-api-client", version.ref = "google-client-api" }
+google-client-oauth = { module = "com.google.oauth-client:google-oauth-client-jetty", version.ref = "google-client-oauth" }
+google-oauth2 = { module = "com.google.auth:google-auth-library-oauth2-http", version.ref = "google-oauth2" }
+google-gmail = { module = "com.google.apis:google-api-services-gmail", version.ref = "google-gmail" }
 # other
 apache-poi = { module = "org.apache.poi:poi", version.ref = "apache-poi" }
 
 [bundles]
-persistence = ["spring-jpa", "spring-jooq", "hibernate-utils", "tsid-creator", "jooq-codgen",
-    "jooq-entensions-hibernate", "flyway", "flyway-postgresql" ]
-spring-test = [ "spring-jpa-test", "spring-flyway-test", "spring-jooq-test"]
-
+server = ["undertow-core", "undertow-servlet", "undertow-websocket"]
+kotlin = ["kotlin-relect"]
+develop = ["spring-devtools", "spring-docker-compose"]
+persistence = ["spring-jpa", "spring-jooq", "hibernate-utils", "tsid-creator", "jooq", "jooq-codgen",
+    "jooq-entensions-hibernate", "flyway", "flyway-postgresql"]
+test = ["spring-test", "kotest-runner", "kotest-extensions-spring", "spring-test-jpa", "spring-test-jooq", "spring-test-flyway"]
+test-container = ["testcontainer-junit", "testcontainer-spring", "testcontainer-postgresql"]
+google = ["google-client-api", "google-client-oauth", "google-gmail", "google-oauth2"]
 [plugins]
 kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin" }
 jooq-monosoul = { id = "dev.monosoul.jooq-docker", version.ref = "jooq-monosoul" }

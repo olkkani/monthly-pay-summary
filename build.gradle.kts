@@ -22,13 +22,13 @@ repositories {
 }
 
 dependencies {
-    // spring boot
+    // kotlin
+    implementation(libs.bundles.kotlin)
+    // server
     implementation(libs.spring.web) {
         exclude(group = "org.springframework.boot", module = "spring-boot-starter-tomcat")
     }
-    implementation(libs.spring.undertow)
-    // common
-    implementation("org.jetbrains.kotlin:kotlin-reflect")
+    implementation(libs.bundles.server)
     // monitoring and logging
     implementation(libs.kotlin.logging)
     // persistence and db
@@ -36,16 +36,19 @@ dependencies {
     runtimeOnly(libs.postgresql)
     jooqCodegen(libs.postgresql)
     // development only
-    developmentOnly("org.springframework.boot:spring-boot-devtools")
-    developmentOnly("org.springframework.boot:spring-boot-docker-compose")
+    developmentOnly(libs.bundles.develop)
     developmentOnly(libs.h2)
     kapt("org.springframework.boot:spring-boot-configuration-processor")
-    // other
+    // oauth
+    implementation(libs.bundles.google)
+    // excel and sheet
     implementation(libs.apache.poi)
     //test
-    testImplementation(libs.bundles.spring.test)
-    testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testImplementation(libs.bundles.test) {
+        exclude(group = "org.junit.vintage", module = "junit-vintage-engine")
+        exclude(group = "org.hamcrest", module = "hamcrest")
+    }
+    testImplementation(libs.bundles.test.container)
 }
 // jooq and flyway config
 val jooqGeneratedOutput = project.layout.buildDirectory.dir("generated-jooq") // 경로 변수화
@@ -59,6 +62,14 @@ tasks {
         doLast {
             jooqGeneratedOutput.get().asFile.deleteRecursively()
         }
+    }
+    test {
+        useJUnitPlatform()
+        jvmArgs(
+            "-Xshare:off",
+            "-XX:+EnableDynamicAgentLoading" // JDK 21+ Mock config. hide warning message
+
+        )
     }
     generateJooqClasses {
         schemas.set(listOf("public"))
@@ -87,8 +98,4 @@ allOpen {
     annotation("jakarta.persistence.Entity")
     annotation("jakarta.persistence.MappedSuperclass")
     annotation("jakarta.persistence.Embeddable")
-}
-
-tasks.withType<Test> {
-    useJUnitPlatform()
 }
