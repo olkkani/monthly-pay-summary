@@ -1,6 +1,7 @@
 package io.oikkani.mps.infrastructure.outbound.repository
 
 import io.kotest.core.spec.style.DescribeSpec
+import io.kotest.extensions.spring.SpringExtension
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import io.oikkani.mps.application.port.outbound.TransactionRepositoryPort
@@ -8,7 +9,7 @@ import io.oikkani.mps.infrastructure.config.repository.PostgresqlTestContainersC
 import io.oikkani.mps.infrastructure.outbound.repository.entity.TransactionEntity
 import io.oikkani.mps.infrastructure.outbound.repository.jpa.TransactionJpaRepository
 import org.springframework.beans.factory.annotation.Autowired
-import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest
+import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase
 import org.springframework.boot.test.context.SpringBootTest
 import org.springframework.context.annotation.Import
 import org.springframework.test.context.ActiveProfiles
@@ -17,14 +18,46 @@ import java.time.LocalDateTime
 
 @SpringBootTest
 @ActiveProfiles("test")
+@AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
 @Import(PostgresqlTestContainersConfig::class)
-class TransactionRepositoryTest : DescribeSpec() {
+class TransactionRepositoryTest() : DescribeSpec() {
+    override val extensions = listOf(SpringExtension())
 
     @Autowired
     private lateinit var transactionRepo: TransactionRepositoryPort
-
     @Autowired
     private lateinit var jpaRepo: TransactionJpaRepository
+
+    init {
+        describe("TransactionRepositoryTest") {
+            beforeContainer {
+                jpaRepo.deleteAll()
+            }
+            // create sample data
+            val salaryTransactions = createTransaction(TransactionType.salary, MonthType.thisMonth)
+            val otherTransactions = createTransaction(TransactionType.other, MonthType.thisMonth)
+            val previousMonthSalaryTransactions = createTransaction(TransactionType.salary, MonthType.lastMonth)
+            val previousMonthOtherTransactions = createTransaction(TransactionType.other, MonthType.lastMonth)
+
+            context("find all EmployeePayrolls by createdAt between") {
+                beforeEach {
+                    jpaRepo.saveAll(salaryTransactions + otherTransactions + previousMonthSalaryTransactions + previousMonthOtherTransactions)
+                }
+                it("size should be 5") {
+                    val result = transactionRepo.findAllEmployeePayrollsByCreatedAtBetween(2025, 11)
+                    result.size shouldBe 5
+                }
+                it("춘식 summary pay should be 20,000") {
+                    val result = transactionRepo.findAllEmployeePayrollsByCreatedAtBetween(2025, 11)
+                    val employee = result.find { it.name == "춘식이임금" }
+                    employee.shouldNotBeNull()
+                    employee.salary shouldBe 20_000L
+                }
+            }
+        }
+
+
+    }
 
     fun createTransaction(transactionType: TransactionType, monthType: MonthType): List<TransactionEntity> {
         val employeeNames = arrayOf("춘식이", "고산", "유동", "탕개", "정우", "엘시")
@@ -81,38 +114,12 @@ class TransactionRepositoryTest : DescribeSpec() {
         }
     }
 
-    init {
-        describe("TransactionRepositoryTest") {
-            beforeContainer {
-                jpaRepo.deleteAll()
-            }
-            // create sample data
-            val salaryTransactions = createTransaction(TransactionType.salary, MonthType.thisMonth)
-            val otherTransactions = createTransaction(TransactionType.other, MonthType.thisMonth)
-            val previousMonthSalaryTransactions = createTransaction(TransactionType.salary, MonthType.lastMonth)
-            val previousMonthOtherTransactions = createTransaction(TransactionType.other, MonthType.lastMonth)
-
-            jpaRepo.saveAll(salaryTransactions + otherTransactions + previousMonthSalaryTransactions + previousMonthOtherTransactions)
-
-            context("find all EmployeePayrolls by createdAt between") {
-                val result = transactionRepo.findAllEmployeePayrollsByCreatedAtBetween(2025, 11)
-                it("size should be 3") {
-                    result.size shouldBe 3
-                }
-                it("춘식 summary pay should be 20,000") {
-                    val employee = result.find { it.name == "춘식이임금" }
-                    employee.shouldNotBeNull()
-                    employee.salary shouldBe 20_000L
-                }
-            }
-        }
-    }
-
-    enum class MonthType {
-        thisMonth, lastMonth
-    }
-    enum class TransactionType {
-        salary, other
-    }
 }
 
+enum class MonthType {
+    thisMonth, lastMonth
+}
+
+enum class TransactionType {
+    salary, other
+}

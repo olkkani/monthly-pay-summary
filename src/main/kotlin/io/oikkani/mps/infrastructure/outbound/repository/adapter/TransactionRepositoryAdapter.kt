@@ -28,6 +28,5 @@ class TransactionRepositoryAdapter(
         val endOfMonth = yearMonth.atEndOfMonth().atTime(23, 59, 59, 999_999_999)  // 2025-11-30 23:59:59.999999999
 
         return jooqRepo.findAllEmployeePayrollsByCreatedAtBetween(startOfMonth = startOfMonth, endOfMonth = endOfMonth)
-            .map { it.toEmployeePayroll() }
     }
 }

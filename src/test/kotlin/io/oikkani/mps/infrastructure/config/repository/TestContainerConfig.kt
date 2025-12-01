@@ -16,16 +16,6 @@ class PostgresqlTestContainersConfig {
             .withUsername("test")
             .withPassword("test")
             .withReuse(true)
-
-        init {
-            postgresContainer.start()
-
-            // 환경 변수로 설정하여 Flyway가 이 DB를 사용하도록 함
-            System.setProperty("spring.datasource.url", postgresContainer.jdbcUrl)
-            System.setProperty("spring.datasource.username", postgresContainer.username)
-            System.setProperty("spring.datasource.password", postgresContainer.password)
-            System.setProperty("spring.flyway.enabled", "true")
-        }
     }
 
     @Bean

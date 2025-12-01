@@ -6,5 +6,4 @@ import org.springframework.stereotype.Repository
 
 @Repository
 interface TransactionJpaRepository: JpaRepository<TransactionEntity, Long> {
-    fun saveAll(transactions: List<TransactionEntity>)
 }
