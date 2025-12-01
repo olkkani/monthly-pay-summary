@@ -25,7 +25,6 @@ google-client-oauth = "1.38.2"
 google-gmail = "v1-rev110-1.25.0"
 google-oauth2 = "1.39.1"
 ## other
-apache-poi = "5.4.1" # Excel Edit
 apache-poi-ooxml = "5.4.1" # Excel xlsx support
 
 [libraries]
@@ -40,6 +39,7 @@ undertow-websocket =  { module = "io.undertow:undertow-websockets-jsr", version.
 # develop
 spring-devtools = { module = "org.springframework.boot:spring-boot-devtools", version.ref = "spring-boot"}
 spring-docker-compose = { module = "org.springframework.boot:spring-boot-docker-compose", version.ref = "spring-boot"}
+spring-configuration-processor = { module = "org.springframework.boot:spring-boot-configuration-processor", version.ref="spring-boot"}
 # monitoring and logging
 kotlin-logging = { module = "io.github.oshai:kotlin-logging", version.ref = "kotlin-logging" }
 # Persistence and DB

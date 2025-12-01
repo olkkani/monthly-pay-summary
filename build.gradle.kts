@@ -38,7 +38,7 @@ dependencies {
     // development only
     developmentOnly(libs.bundles.develop)
     developmentOnly(libs.h2)
-    kapt("org.springframework.boot:spring-boot-configuration-processor")
+    kapt(libs.spring.configuration.processor)
     // oauth
     implementation(libs.bundles.google)
     // excel and sheet
