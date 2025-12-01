@@ -42,7 +42,7 @@ dependencies {
     // oauth
     implementation(libs.bundles.google)
     // excel and sheet
-    implementation(libs.apache.poi)
+    implementation(libs.apache.poi.ooxml)
     //test
     testImplementation(libs.bundles.test) {
         exclude(group = "org.junit.vintage", module = "junit-vintage-engine")

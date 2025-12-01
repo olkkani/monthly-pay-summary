@@ -29,6 +29,10 @@ google:
   client-id: ${GOOGLE_CLIENT_ID}
   client-secret: ${GOOGLE_CLIENT_SECRET}
   redirect-uris: ${GOOGLE_REDIRECT_URIS:http://localhost:8080/oauth2/callback}
+  gmail:
+    user-email: ${GOOGLE_GMAIL_USER_EMAIL:notnull}
+    credentials-path: ${GOOGLE_GMAIL_CREDENTIALS_PATH:notnull}
+    tokens-directory-path: ${GOOGLE_GMAIL_TOKENS_PATH:notnull}
 ---
 spring:
   config:
