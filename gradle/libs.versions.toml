@@ -1,6 +1,8 @@
 [versions]
 # plugins
 kotlin = "2.2.21"
+spring = "7.0.1"
+spring-integration = "7.0.0" # not exist 7.0.1 spring version, see and change ater
 spring-boot = "4.0.0"
 jooq-monosoul = "7.0.27"
 
@@ -20,10 +22,13 @@ h2 = "2.3.232"
 kotest = "6.0.5"
 testcontainer = "1.20.6"
 ## google api for access mail and access sheet
+json-module-kotlin = "3.0.3"
 google-client-api = "2.7.2"
 google-client-oauth = "1.38.2"
 google-gmail = "v1-rev110-1.25.0"
 google-oauth2 = "1.39.1"
+## Google Sheet
+google-sheet-api = "v4-rev20251110-2.0.0"
 ## other
 apache-poi-ooxml = "5.4.1" # Excel xlsx support
 
@@ -32,6 +37,7 @@ apache-poi-ooxml = "5.4.1" # Excel xlsx support
 kotlin-relect = { module = "org.jetbrains.kotlin:kotlin-reflect", version.ref = "kotlin"}
 # spring
 spring-web = { module = "org.springframework.boot:spring-boot-starter-web", version.ref = "spring-boot" }
+spring-webflux = { module = "org.springframework.boot:spring-boot-starter-webflux", version.ref = "spring-boot" }
 # server
 undertow-core = { module = "io.undertow:undertow-core", version.ref = "undertow"}
 undertow-servlet =  { module = "io.undertow:undertow-servlet", version.ref = "undertow"}
@@ -66,22 +72,30 @@ kotest-extensions-spring = { module = "io.kotest:kotest-extensions-spring", vers
 testcontainer-junit = { module = "org.testcontainers:junit-jupiter", version.ref = "testcontainer" }
 testcontainer-spring = { module = "org.springframework.boot:spring-boot-testcontainers", version.ref = "spring-boot" }
 testcontainer-postgresql = { module = "org.testcontainers:postgresql", version.ref = "testcontainer" }
-# google api for access mail and access sheet
+# IMAP
+spring-mail = { module = "org.springframework.boot:spring-boot-starter-mail", version.ref = "spring-boot"}
+spring-integration = { module = "org.springframework.integration:spring-integration-mail", version.ref = "spring-integration"}
+json-module-kotlin = {module="tools.jackson.module:jackson-module-kotlin", version.ref = "json-module-kotlin"}
+
+# google api for access mail
 google-client-api = { module = "com.google.api-client:google-api-client", version.ref = "google-client-api" }
 google-client-oauth = { module = "com.google.oauth-client:google-oauth-client-jetty", version.ref = "google-client-oauth" }
 google-oauth2 = { module = "com.google.auth:google-auth-library-oauth2-http", version.ref = "google-oauth2" }
 google-gmail = { module = "com.google.apis:google-api-services-gmail", version.ref = "google-gmail" }
+# google sheet
+google-sheet-api = { module = "com.google.apis:google-api-services-sheets", version.ref = "google-sheet-api" }
 # other
 apache-poi-ooxml = { module = "org.apache.poi:poi-ooxml", version.ref = "apache-poi-ooxml" }
 
 [bundles]
-server = ["undertow-core", "undertow-servlet", "undertow-websocket"]
+common = ["json-module-kotlin"]
+server = ["undertow-core", "undertow-servlet", "undertow-websocket", "spring-web", "spring-webflux"]
 kotlin = ["kotlin-relect"]
 develop = ["spring-devtools", "spring-docker-compose"]
 persistence = ["spring-jpa", "spring-jooq", "hibernate-utils", "tsid-creator", "jooq", "jooq-codgen", "flyway", "flyway-postgresql"]
 test = ["spring-test", "kotest-runner", "kotest-extensions-spring", "spring-test-jpa", "spring-test-jooq", "spring-test-flyway"]
 test-container = ["testcontainer-junit", "testcontainer-spring", "testcontainer-postgresql"]
-google = ["google-client-api", "google-client-oauth", "google-gmail", "google-oauth2"]
+google = ["google-client-api", "google-client-oauth", "google-gmail", "google-oauth2", "google-sheet-api"]
 [plugins]
 kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin" }
 jooq-monosoul = { id = "dev.monosoul.jooq-docker", version.ref = "jooq-monosoul" }

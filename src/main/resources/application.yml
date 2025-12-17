@@ -3,8 +3,10 @@ spring:
     group:
       local:
         - common
+        - local
       prod:
         - common
+        - prod
 ---
 spring:
   config:
@@ -24,6 +26,19 @@ spring:
 logging:
   pattern:
     console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+# oauth2-google
+google:
+  oauth2:
+    client-id: ${GMAIL_CLIENT_ID:client-id}
+    client-secret: ${GMAIL_CLIENT_SECRET:client-secret}
+    refresh-token: ${GMAIL_REFRESH_TOKEN:refresh-token}
+    user-email: ${GMAIL_USER_EMAIL:user-email}
+  imap:
+    host: imap.gmail.com
+    port: 993
+    connection-timeout: 10000
+    timeout: 30000
+  sheet-id: ${SHEET_ID:sheet-id}
 # oauth2-google
 ---
 spring:

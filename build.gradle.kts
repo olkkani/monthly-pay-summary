@@ -22,8 +22,9 @@ repositories {
 }
 
 dependencies {
-    // kotlin
+    // common
     implementation(libs.bundles.kotlin)
+    implementation(libs.bundles.common)
     // server
     implementation(libs.spring.web) {
         exclude(group = "org.springframework.boot", module = "spring-boot-starter-tomcat")
@@ -37,9 +38,11 @@ dependencies {
     jooqCodegen(libs.postgresql)
     // development only
     developmentOnly(libs.bundles.develop)
-    developmentOnly(libs.h2)
+    testAndDevelopmentOnly(libs.h2)
     kapt(libs.spring.configuration.processor)
-    // oauth
+    // imap
+//    implementation(libs.spring.integration)
+    implementation(libs.spring.mail)
     implementation(libs.bundles.google)
     // excel and sheet
     implementation(libs.apache.poi.ooxml)
