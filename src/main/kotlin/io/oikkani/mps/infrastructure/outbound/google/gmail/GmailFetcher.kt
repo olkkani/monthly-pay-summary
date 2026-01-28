@@ -1,4 +1,4 @@
-package io.oikkani.mps.infrastructure.inbound.gmail
+package io.oikkani.mps.infrastructure.outbound.google.gmail
 
 import io.github.oshai.kotlinlogging.KotlinLogging
 import jakarta.mail.*

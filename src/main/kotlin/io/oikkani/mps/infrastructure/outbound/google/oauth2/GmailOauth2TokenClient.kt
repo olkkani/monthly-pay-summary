@@ -1,6 +1,7 @@
-package io.oikkani.mps.infrastructure.inbound.gmail
+package io.oikkani.mps.infrastructure.outbound.google.oauth2
 
 import io.github.oshai.kotlinlogging.KotlinLogging
+import io.oikkani.mps.infrastructure.outbound.google.gmail.GmailProperties
 import org.springframework.stereotype.Component
 import org.springframework.web.reactive.function.client.WebClient
 import org.springframework.web.reactive.function.client.bodyToMono

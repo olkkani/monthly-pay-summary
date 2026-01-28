@@ -38,7 +38,14 @@ google:
     port: 993
     connection-timeout: 10000
     timeout: 30000
+  spreadsheets:
+    transaction-sheet-id: ${TRANSACTION_SHEET_ID:transaction-sheet-id}
+    salary-sheet-id: ${SALARY_SHEET_ID:salary-sheet-id}
+
   sheet-id: ${SHEET_ID:sheet-id}
+  sheet:
+    transaction-sheet-id: ${TRANSACTION_SHEET_ID:transaction-sheet-id}
+    salary-sheet-id: ${SALARY_SHEET_ID:salary-sheet-id}
 # oauth2-google
 ---
 spring:

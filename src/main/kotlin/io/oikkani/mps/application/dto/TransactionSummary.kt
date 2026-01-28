@@ -1,6 +1,6 @@
 package io.oikkani.mps.application.dto
 
-data class EmployeePayroll(
+data class TransactionSummary(
     val name: String,
-    val salary: Long,
+    val totalPrice: Long,
 )

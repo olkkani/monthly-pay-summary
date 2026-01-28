@@ -1,8 +1,8 @@
 package io.oikkani.mps.infrastructure.outbound.repository.entity
 
 import io.hypersistence.utils.hibernate.id.Tsid
-import io.oikkani.mps.application.dto.EmployeePayroll
 import io.oikkani.mps.application.dto.Transaction
+import io.oikkani.mps.application.dto.TransactionSummary
 import jakarta.persistence.Entity
 import jakarta.persistence.Id
 import jakarta.persistence.Table
@@ -18,9 +18,9 @@ class TransactionEntity(
     val price: Long,
     val transactionType: Int,
 ){
-    fun toEmployeePayroll() = EmployeePayroll(
+    fun toEmployeePayroll() = TransactionSummary(
         name = this.name,
-        salary = this.price,
+        totalPrice = this.price,
     )
 }
 

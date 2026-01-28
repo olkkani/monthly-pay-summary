@@ -1,6 +1,6 @@
-package io.oikkani.mps.infrastructure.inbound.gmail.config
+package io.oikkani.mps.infrastructure.outbound.google.gmail.config
 
-import io.oikkani.mps.infrastructure.inbound.gmail.GmailProperties
+import io.oikkani.mps.infrastructure.outbound.google.gmail.GmailProperties
 import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration

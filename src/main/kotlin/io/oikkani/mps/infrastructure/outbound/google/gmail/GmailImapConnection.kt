@@ -1,6 +1,7 @@
-package io.oikkani.mps.infrastructure.inbound.gmail
+package io.oikkani.mps.infrastructure.outbound.google.gmail
 
 import io.github.oshai.kotlinlogging.KotlinLogging
+import io.oikkani.mps.infrastructure.outbound.google.oauth2.GmailOauth2TokenClient
 import jakarta.mail.Folder
 import jakarta.mail.Session
 import jakarta.mail.Store

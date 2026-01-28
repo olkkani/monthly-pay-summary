@@ -23,4 +23,6 @@ google:
     port: 993
     connection-timeout: 10000
     timeout: 30000
-  sheet-id: ${SHEET_ID:sheet-id}
+  spreadsheets:
+    transaction-sheet-id: ${TRANSACTION_SHEET_ID:transaction-sheet-id}
+    salary-sheet-id: ${SALARY_SHEET_ID:salary-sheet-id}

@@ -51,7 +51,7 @@ class TransactionRepositoryTest() : DescribeSpec() {
                     val result = transactionRepo.findAllEmployeePayrollsByCreatedAtBetween(2025, 11)
                     val employee = result.find { it.name == "춘식이임금" }
                     employee.shouldNotBeNull()
-                    employee.salary shouldBe 20_000L
+                    employee.totalPrice shouldBe 20_000L
                 }
             }
         }

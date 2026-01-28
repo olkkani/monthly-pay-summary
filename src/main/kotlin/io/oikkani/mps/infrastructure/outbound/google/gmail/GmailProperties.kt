@@ -1,4 +1,4 @@
-package io.oikkani.mps.infrastructure.inbound.gmail
+package io.oikkani.mps.infrastructure.outbound.google.gmail
 
 import org.springframework.boot.context.properties.ConfigurationProperties
 import tools.jackson.databind.PropertyNamingStrategies
@@ -8,7 +8,6 @@ import tools.jackson.databind.annotation.JsonNaming
 data class GmailProperties(
     val oauth2: OAuth2Properties,
     val imap: ImapProperties,
-    val sheetId: String,
 ) {
     @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy::class)
     data class OAuth2Properties(

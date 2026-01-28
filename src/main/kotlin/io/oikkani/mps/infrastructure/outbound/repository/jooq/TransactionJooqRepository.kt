@@ -1,6 +1,6 @@
 package io.oikkani.mps.infrastructure.outbound.repository.jooq
 
-import io.oikkani.mps.application.dto.EmployeePayroll
+import io.oikkani.mps.application.dto.TransactionSummary
 import org.jooq.DSLContext
 import org.jooq.generated.Tables
 import org.jooq.generated.tables.Transactions
@@ -15,10 +15,46 @@ class TransactionJooqRepository(
 ) {
     val table: Transactions = Tables.TRANSACTIONS
 
+    fun findAllExpenseSummaryByCreatedAtBetween(
+        startOfMonth: LocalDateTime,
+        endOfMonth: LocalDateTime,
+    ): List<TransactionSummary> {
+        return dsl.select(
+            table.NAME,
+            sum(table.PRICE).`as`("total_price")
+        ).from(table)
+            .where(
+                table.CREATED_AT.between(startOfMonth, endOfMonth),
+                table.TRANSACTION_TYPE.eq(-1)
+            )
+            .groupBy(table.NAME)
+            .orderBy(table.PRICE.desc())
+            .fetchInto(TransactionSummary::class.java)
+    }
+
+    fun findAllIncomeSummaryByCreatedAtBetween(
+        startOfMonth: LocalDateTime,
+        endOfMonth: LocalDateTime,
+    ): List<TransactionSummary> {
+        return dsl.select(
+            table.NAME,
+            sum(table.PRICE).`as`("total_price")
+        ).from(table)
+            .where(
+                table.CREATED_AT.between(startOfMonth, endOfMonth),
+                table.TRANSACTION_TYPE.eq(1)
+            )
+            .groupBy(table.NAME)
+            .orderBy(table.PRICE.desc())
+            .fetchInto(TransactionSummary::class.java)
+    }
+
+
+
     fun findAllEmployeePayrollsByCreatedAtBetween(
         startOfMonth: LocalDateTime,
         endOfMonth: LocalDateTime
-    ): List<EmployeePayroll> {
+    ): List<TransactionSummary> {
         return dsl.select(
             table.NAME,
             sum(table.PRICE).`as`("salary")
@@ -28,6 +64,6 @@ class TransactionJooqRepository(
                 table.NAME.endsWith("임금")
             )
             .groupBy(table.NAME)
-            .fetchInto(EmployeePayroll::class.java)
+            .fetchInto(TransactionSummary::class.java)
     }
 }
